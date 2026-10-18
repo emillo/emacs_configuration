@@ -169,6 +169,21 @@ Here basically I add the /backtick/ ("`") to the list of characters that electri
 #+end_src
 
 
+**** Newsticker
+Emacs contains a built-in RSS reader, let's use it.
+
+#+begin_src elisp :tangle init.el
+  (use-package newsticker
+    :ensure nil
+    :bind
+    ("C-x M-r" . newsticker-show-news)
+    :init
+    (load-library "newsticker")
+    (setq newsticker-url-list-defaults nil)
+    (setq newsticker-date-format "(%A %m %B %Y, %H:%M)"))
+#+end_src
+
+
 *** Appearance
 Here I use two of the built-in [[https://protesilaos.com/emacs/modus-themes][modus-themes]] made by [[https://protesilaos.com/][Protesilaos Stavrou]], very clean and professional. And thoroughly documented in [[info:modus-themes#Top][its info manual]].
 
@@ -788,6 +803,7 @@ Emacs lisp configuration:
   (use-package org-roam
     :ensure nil
     :pin manual
+    :after org
     :custom
     (org-roam-completion-everywhere t)
     (org-roam-db-location "~/.emacs.d/zettelkasten.db")
@@ -947,6 +963,14 @@ Install/compile language grammars with `M-x treesit-install-language-grammar`.
 
 #+end_src
 
+Add known file names to `auto-mode-alist`
+#+begin_src elisp :tangle provided-by-gnu-nongnu-melpa.el
+  ;; Dockerfile
+  (add-to-list 'auto-mode-alist
+               '("\\(?:Dock\\|Contain\\)erfile\\(?:\\..*\\)?\\'" . dockerfile-ts-mode))
+#+end_src
+
+
 
 *** Ef-themes
 A great set of themes from prot, more colorful than modus-themes, I particularly like and used for a long time ~ef-symbiosis~.
@@ -1094,6 +1118,13 @@ Mode for editing [[https://en.wikipedia.org/wiki/ABC_notation][ABC notation]].
   (use-package abc-mode
     :ensure t
     :mode "\\.abc\\'")
+#+end_src
+
+*** Csound mode
+Mode for editing csound scores/orchestras
+#+begin_src elisp :tangle provided-by-gnu-nongnu-melpa.el
+  (use-package csound-mode
+    :ensure t)
 #+end_src
 
 ** Sensitive information

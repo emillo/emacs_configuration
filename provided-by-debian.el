@@ -135,6 +135,7 @@
 (use-package org-roam
   :ensure nil
   :pin manual
+  :after org
   :custom
   (org-roam-completion-everywhere t)
   (org-roam-db-location "~/.emacs.d/zettelkasten.db")

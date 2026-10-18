@@ -22,6 +22,10 @@
      (typescript "https://github.com/tree-sitter/tree-sitter-typescript" "master" "typescript/src")
      (yaml "https://github.com/ikatyang/tree-sitter-yaml")))
 
+;; Dockerfile
+(add-to-list 'auto-mode-alist
+             '("\\(?:Dock\\|Contain\\)erfile\\(?:\\..*\\)?\\'" . dockerfile-ts-mode))
+
 (use-package ef-themes
   :ensure t
   :init
@@ -117,3 +121,6 @@
 (use-package abc-mode
   :ensure t
   :mode "\\.abc\\'")
+
+(use-package csound-mode
+  :ensure t)

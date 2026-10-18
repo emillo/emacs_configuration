@@ -63,6 +63,15 @@
       (8220 . 8221)
       (96 . 96))))
 
+(use-package newsticker
+  :ensure nil
+  :bind
+  ("C-x M-r" . newsticker-show-news)
+  :init
+  (load-library "newsticker")
+  (setq newsticker-url-list-defaults nil)
+  (setq newsticker-date-format "(%A %m %B %Y, %H:%M)"))
+
 ;; Theme
 (setq modus-themes-headings
   '((1 . (variable-pitch 1.8))
