@@ -475,6 +475,28 @@ Similarly, I have another for ~whitespace-mode~ and one for ~visual-line-mode~
 #+end_src
 
 
+*** Printing
+Occasionally I'd like to print simple text directly from an emacs buffer. This custom command uses `paps` (which should be installed in the system for it to work) to convert utf-8 text into postscript and send it to the default system printer with `lpr`.
+
+#+begin_src bash
+  sudo apt install paps cups-bsd
+#+end_src
+
+#+begin_src elisp :tangle init.el
+  (defun mil/paps-print-buffer ()
+    "Prints current buffer with paps + lpr."
+    (interactive)
+    (let ((text (buffer-substring-no-properties (point-min) (point-max))))
+      (with-temp-buffer
+        (insert text)
+        (shell-command-on-region (point-min) (point-max)
+          "paps --encoding=utf-8 --top-margin=36 --bottom-margin=36 --left-margin=36 --right-margin=36 --font='Hack 10' | lpr"
+          nil nil))))
+#+end_src
+
+
+
+
 ** Packages available in debian
 
 This section is dedicated to the configuration of packages that are available in debian as separate .deb packages.

@@ -292,6 +292,16 @@ installed."
 (global-set-key (kbd "S-<f12>") 'mil/toggle-whitespace)
 (global-set-key (kbd "C-<f12>") 'mil/toggle-visual-line-mode)
 
+(defun mil/paps-print-buffer ()
+  "Prints current buffer with paps + lpr."
+  (interactive)
+  (let ((text (buffer-substring-no-properties (point-min) (point-max))))
+    (with-temp-buffer
+      (insert text)
+      (shell-command-on-region (point-min) (point-max)
+        "paps --encoding=utf-8 --top-margin=36 --bottom-margin=36 --left-margin=36 --right-margin=36 --font='Hack 10' | lpr"
+        nil nil))))
+
 ;; Loads the section of the configuration dedicated to emacs packages
 ;; available in debian, comment the next line for disabling it.
 (load-file (locate-user-emacs-file "provided-by-debian.el"))
