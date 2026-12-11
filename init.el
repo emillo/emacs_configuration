@@ -72,6 +72,11 @@
   (setq newsticker-url-list-defaults nil)
   (setq newsticker-date-format "(%A %m %B %Y, %H:%M)"))
 
+(use-package abbrev
+  :ensure nil
+  :init
+  (setq abbrev-file-name (concat user-emacs-directory "abbrev_defs")))
+
 ;; Theme
 (setq modus-themes-headings
   '((1 . (variable-pitch 1.8))

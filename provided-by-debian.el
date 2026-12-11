@@ -195,6 +195,24 @@
   (add-hook 'olivetti-mode-on-hook
     (lambda () (olivetti-set-width 100))))
 
+(defvar-local mil/writing-mode--previous-input-method nil)
+
+(define-minor-mode mil/writing-mode
+  "Writing mode"
+  :global nil
+  :lighter " MilWri"
+  (if mil/writing-mode
+      ;; Enable
+      (progn
+        (setq mil/writing-mode--previous-input-method current-input-method)
+        (set-input-method 'TeX)
+        (abbrev-mode 1)
+        (olivetti-mode 1))
+    ;; Disable
+    (set-input-method mil/writing-mode--previous-input-method)
+    (abbrev-mode -1)
+    (olivetti-mode -1)))
+
 (use-package dumb-jump
   :ensure nil
   :pin manual

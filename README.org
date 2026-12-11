@@ -184,6 +184,15 @@ Emacs contains a built-in RSS reader, let's use it.
 #+end_src
 
 
+**** Abbrev
+#+begin_src elisp :tangle init.el
+  (use-package abbrev
+    :ensure nil
+    :init
+    (setq abbrev-file-name (concat user-emacs-directory "abbrev_defs")))
+#+end_src
+
+
 *** Appearance
 Here I use two of the built-in [[https://protesilaos.com/emacs/modus-themes][modus-themes]] made by [[https://protesilaos.com/][Protesilaos Stavrou]], very clean and professional. And thoroughly documented in [[info:modus-themes#Top][its info manual]].
 
@@ -913,6 +922,28 @@ Emacs lisp configuration:
       (lambda () (olivetti-set-width 100))))
 #+end_src
 
+Since now we have olivetti-mode, let’s define a minor mode for writing. The ‘TeX’ input method allows to easily input symbols (like the em-dash "—" by writing three dashes).
+
+**** Writing mode
+#+begin_src elisp :tangle provided-by-debian.el
+  (defvar-local mil/writing-mode--previous-input-method nil)
+
+  (define-minor-mode mil/writing-mode
+    "Writing mode"
+    :global nil
+    :lighter " MilWri"
+    (if mil/writing-mode
+        ;; Enable
+        (progn
+          (setq mil/writing-mode--previous-input-method current-input-method)
+          (set-input-method 'TeX)
+          (abbrev-mode 1)
+          (olivetti-mode 1))
+      ;; Disable
+      (set-input-method mil/writing-mode--previous-input-method)
+      (abbrev-mode -1)
+      (olivetti-mode -1)))
+#+end_src
 
 *** Dumb Jump
 #+begin_src bash
